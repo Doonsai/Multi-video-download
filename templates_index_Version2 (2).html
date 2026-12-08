@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clipdrop | Video Downloader</title>
+  <meta name="description" content="Download videos from supported platforms in a simple browser-based web app.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="container">
+    <header class="topbar">
+      <a href="/" class="brand" aria-label="Clipdrop home">
+        <span class="brand-mark">▶</span>
+        <span>Clip<span>drop</span></span>
+      </a>
+
+      <nav class="top-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">BROWSER VIDEO DOWNLOADER</p>
+        <h1>Save your favorite videos in seconds.</h1>
+        <p class="subtitle">
+          Paste a supported video link and download it directly from your browser.
+        </p>
+
+        <form id="video-form" class="download-form">
+          <div class="input-wrap">
+            <input
+              id="video-url"
+              type="url"
+              name="url"
+              placeholder="Paste a video URL here..."
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <button type="submit" id="info-button" class="primary-btn">
+            Analyze
+          </button>
+        </form>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="hero-card">
+        <div class="card-header">
+          <span class="live-dot"></span>
+          <span>Preview</span>
+        </div>
+
+        <div class="thumb-shell">
+          <img id="thumbnail" alt="Video thumbnail" hidden>
+          <div id="thumbnail-placeholder" class="thumb-placeholder">▶</div>
+        </div>
+
+        <div class="meta-block">
+          <p id="video-platform" class="video-platform">Ready</p>
+          <h2 id="video-title">Paste a link to begin</h2>
+          <p id="video-meta" class="video-meta">Supports TikTok, Instagram, YouTube, X and Snapchat</p>
+        </div>
+
+        <div class="quality-row">
+          <label for="quality">Quality</label>
+          <select id="quality" name="quality">
+            <option value="best">Best available</option>
+            <option value="1080">1080p</option>
+            <option value="720">720p</option>
+            <option value="480">480p</option>
+            <option value="audio">Audio only</option>
+          </select>
+        </div>
+
+        <button id="download-button" class="secondary-btn" type="button">
+          Download
+        </button>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="feature">
+        <span class="feature-icon">⚡</span>
+        <h3>Fast</h3>
+        <p>Quick metadata lookup before downloading your video.</p>
+      </div>
+
+      <div class="feature">
+        <span class="feature-icon">🎯</span>
+        <h3>Simple</h3>
+        <p>One URL, one click, easy file selection and download.</p>
+      </div>
+
+      <div class="feature">
+        <span class="feature-icon">🔐</span>
+        <h3>Responsible</h3>
+        <p>Only download content you are allowed to save and use.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Use responsibly.</p>
+  </footer>
+</body>
+</html>
